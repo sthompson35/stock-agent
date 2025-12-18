@@ -226,7 +226,7 @@ class TestPredictionEngine(unittest.TestCase):
         dates = pd.date_range('2023-01-01', periods=600, freq='D')
         price_changes = np.random.normal(0, 0.02, 600)  # 2% daily volatility
         prices = base_price * np.cumprod(1 + price_changes)
-        
+
         mock_historical_data = pd.DataFrame({
             'close': prices,
             'volume': np.random.randint(1000000, 5000000, 600),
@@ -275,7 +275,7 @@ class TestPredictionEngine(unittest.TestCase):
         dates = pd.date_range('2023-01-01', periods=600, freq='D')
         price_changes = np.random.normal(0, 0.02, 600)  # 2% daily volatility
         prices = base_price * np.cumprod(1 + price_changes)
-        
+
         mock_historical_data = pd.DataFrame({
             'close': prices,
             'volume': np.random.randint(1000000, 5000000, 600),
@@ -346,12 +346,12 @@ class TestBacktestingEngine(unittest.TestCase):
             'close': 100 + np.sin(np.arange(100) * 0.1) * 10,
             'volume': np.random.randint(100000, 1000000, 100)
         }, index=dates)
-        
+
         # Mock the data fetcher instance and its method
         mock_instance = Mock()
         mock_instance.get_historical_data.return_value = mock_data
         mock_data_fetcher.return_value = mock_instance
-        
+
         # Also patch the method on the engine's data_fetcher
         self.engine.data_fetcher = mock_instance
 
@@ -379,12 +379,12 @@ class TestBacktestingEngine(unittest.TestCase):
             'close': 100 + np.sin(np.arange(100) * 0.1) * 10,
             'volume': np.random.randint(100000, 1000000, 100)
         }, index=dates)
-        
+
         # Mock the data fetcher instance and its method
         mock_instance = Mock()
         mock_instance.get_historical_data.return_value = mock_data
         mock_data_fetcher.return_value = mock_instance
-        
+
         # Also patch the method on the engine's data_fetcher
         self.engine.data_fetcher = mock_instance
 

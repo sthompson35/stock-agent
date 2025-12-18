@@ -2,14 +2,13 @@
 # Elite Quantum Portfolio Optimizer
 # Leveraging quantum computing for optimal asset allocation
 
+from typing import Dict, List
+
 import numpy as np
 import pandas as pd
-from typing import List, Dict
 
 # Try to import quantum libraries, fallback to classical if not available
 try:
-    from qiskit import QuantumCircuit, transpile
-    from qiskit_aer import AerSimulator
     QUANTUM_AVAILABLE = True
 except ImportError:
     QUANTUM_AVAILABLE = False

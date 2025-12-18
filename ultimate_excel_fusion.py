@@ -15,17 +15,16 @@ Features:
 - Automated decision support
 """
 
-import sys
-import os
 import asyncio
-import json
+import os
+import sys
 import threading
 import time
-from datetime import datetime, timedelta
-from typing import Dict, List, Any, Optional
-import pandas as pd
+from datetime import datetime
+from typing import Any, Dict
+
 import numpy as np
-import csv
+import pandas as pd
 
 # Add src to path
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'src'))

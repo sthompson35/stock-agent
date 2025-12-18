@@ -393,31 +393,6 @@ class BacktestingEngine:
     def _save_backtest_result(self, result: BacktestResult) -> None:
         """Save backtest result to database"""
         try:
-            backtest_data = {
-                "symbol": result.symbol,
-                "strategy_name": result.strategy_name,
-                "start_date": result.start_date,
-                "end_date": result.end_date,
-                "initial_capital": result.initial_capital,
-                "final_value": result.final_value,
-                "total_return": result.total_return,
-                "annualized_return": result.annualized_return,
-                "volatility": result.volatility,
-                "sharpe_ratio": result.sharpe_ratio,
-                "max_drawdown": result.max_drawdown,
-                "win_rate": result.win_rate,
-                "total_trades": result.total_trades,
-                "profitable_trades": result.profitable_trades,
-                "avg_trade_return": result.avg_trade_return,
-                "max_trade_return": result.max_trade_return,
-                "min_trade_return": result.min_trade_return,
-                "benchmark_return": result.benchmark_return,
-                "alpha": result.alpha,
-                "beta": result.beta,
-                "trades_data": result.trades,
-                "daily_returns": result.daily_returns,
-                "portfolio_values": result.portfolio_values,
-            }
 
             self.db_manager.save_backtest_result(
                 strategy_name=result.strategy_name,

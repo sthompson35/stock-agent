@@ -181,7 +181,7 @@ class TestMarketData(unittest.TestCase):
         with patch('data.market_data.yf.Ticker') as mock_ticker:
             mock_ticker_instance = Mock()
             mock_ticker.return_value = mock_ticker_instance
-            
+
             # Mock the history method to return data
             mock_df = pd.DataFrame({
                 'Datetime': pd.date_range('2023-01-01 09:30:00', periods=2, freq='5min'),
@@ -246,14 +246,14 @@ class TestNewsScraper(unittest.TestCase):
         """Test getting news from RSS feed"""
         # Mock feed
         mock_feed = Mock()
-        
+
         # Mock entry as object with attributes
         mock_entry = Mock()
         mock_entry.title = 'Apple News'
         mock_entry.summary = 'Latest Apple updates'
         mock_entry.published = 'Mon, 01 Jan 2023 10:00:00 GMT'
         mock_entry.link = 'https://example.com/rss1'
-        
+
         mock_feed.entries = [mock_entry]
         mock_parse.return_value = mock_feed
 
@@ -316,7 +316,7 @@ class TestSentimentAnalyzer(unittest.TestCase):
         mock_pipeline_instance = Mock()
         mock_pipeline_instance.return_value = [[{'label': '5 stars', 'score': 0.9}]]
         mock_pipeline.return_value = mock_pipeline_instance
-        
+
         # Mock the pipeline attribute directly to avoid initialization issues
         analyzer.sentiment_pipeline = mock_pipeline_instance
         analyzer._transformers_initialized = True

@@ -6,19 +6,19 @@ Based on today's -1.1% decline, implementing defensive strategy
 
 import os
 import sys
-import numpy as np
-import pandas as pd
-from datetime import datetime, timedelta
 from pathlib import Path
+
+import numpy as np
 from dotenv import load_dotenv
 
 # Add src to path
 sys.path.insert(0, str(Path(__file__).parent / 'src'))
 
-from alpaca.trading.client import TradingClient
-from alpaca.trading.requests import MarketOrderRequest
-from alpaca.trading.enums import OrderSide, TimeInForce
 import yfinance as yf
+from alpaca.trading.client import TradingClient
+from alpaca.trading.enums import OrderSide, TimeInForce
+from alpaca.trading.requests import MarketOrderRequest
+
 
 class TomorrowStrategy:
     """
@@ -139,7 +139,7 @@ class TomorrowStrategy:
         exp1 = df['Close'].ewm(span=12, adjust=False).mean()
         exp2 = df['Close'].ewm(span=26, adjust=False).mean()
         macd = exp1 - exp2
-        signal = macd.ewm(span=9, adjust=False).mean()
+        macd.ewm(span=9, adjust=False).mean()
 
         # Bullish divergence: MACD higher, price lower (relative to recent lows)
         recent_macd = macd.tail(5)
@@ -155,7 +155,7 @@ class TomorrowStrategy:
 
         sentiment, avg_decline = self.get_market_sentiment()
         print(".1%")
-        for symbol, change in sentiment.items():
+        for _symbol, _change in sentiment.items():
             print(".1%")
 
         candidates = self.find_bounce_candidates()
@@ -189,7 +189,7 @@ class TomorrowStrategy:
                             time_in_force=TimeInForce.DAY
                         )
 
-                        order = self.client.submit_order(order_data)
+                        self.client.submit_order(order_data)
                         print(f"✅ BUY {qty} {symbol} @ market - Bounce Strategy (Score: {score})")
                         executed_trades += 1
 
@@ -216,7 +216,7 @@ class TomorrowStrategy:
                 'volume': latest['Volume']
             }
 
-        except Exception as e:
+        except Exception:
             return None
 
 def main():
@@ -231,7 +231,7 @@ def main():
     strategy = TomorrowStrategy()
     strategy.execute_bounce_strategy()
 
-    print(f"\n🎯 STRATEGY COMPLETE")
+    print("\n🎯 STRATEGY COMPLETE")
     print("⚠️  IMPORTANT: This is a defensive strategy after today's decline")
     print("• Only trade if bounce signals are strong")
     print("• Use tight stops (2%)")

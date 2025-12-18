@@ -2,14 +2,13 @@
 # Elite Market Microstructure Model
 # Proprietary order flow and liquidity analysis
 
+from typing import Any, Dict
+
 import numpy as np
 import pandas as pd
-from scipy import stats
-from typing import Dict, List, Tuple, Any
 
 # Try to import TensorFlow, fallback if not available
 try:
-    import tensorflow as tf
     TF_AVAILABLE = True
 except ImportError:
     TF_AVAILABLE = False

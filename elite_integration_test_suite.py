@@ -19,17 +19,10 @@ Tests:
 10. System-wide Integration
 """
 
-import sys
 import os
-import asyncio
-import time
-import json
-import pandas as pd
-import numpy as np
-from datetime import datetime, timedelta
-from typing import Dict, List, Any, Tuple
+import sys
 import unittest
-import threading
+from datetime import datetime
 
 # Add src to path
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'src'))
@@ -51,7 +44,7 @@ class EliteEnhancementTestSuite(unittest.TestCase):
         self.assertTrue(os.path.exists(rust_file), "Rust execution engine file not found")
 
         # Read and validate Rust code structure
-        with open(rust_file, 'r') as f:
+        with open(rust_file) as f:
             rust_code = f.read()
 
         # Check for key components
@@ -69,7 +62,7 @@ class EliteEnhancementTestSuite(unittest.TestCase):
         quantum_file = "src/optimization/quantum_portfolio_optimizer.py"
         self.assertTrue(os.path.exists(quantum_file), "Quantum optimizer file not found")
 
-        with open(quantum_file, 'r') as f:
+        with open(quantum_file) as f:
             quantum_code = f.read()
 
         # Check for quantum algorithms
@@ -87,7 +80,7 @@ class EliteEnhancementTestSuite(unittest.TestCase):
         satellite_file = "src/alternative_data/satellite_analyzer.py"
         self.assertTrue(os.path.exists(satellite_file), "Satellite analyzer file not found")
 
-        with open(satellite_file, 'r') as f:
+        with open(satellite_file) as f:
             satellite_code = f.read()
 
         # Check for satellite capabilities
@@ -105,7 +98,7 @@ class EliteEnhancementTestSuite(unittest.TestCase):
         microstructure_file = "src/microstructure/elite_microstructure_model.py"
         self.assertTrue(os.path.exists(microstructure_file), "Microstructure model file not found")
 
-        with open(microstructure_file, 'r') as f:
+        with open(microstructure_file) as f:
             microstructure_code = f.read()
 
         # Check for microstructure analysis
@@ -123,7 +116,7 @@ class EliteEnhancementTestSuite(unittest.TestCase):
         nlp_file = "src/nlp/elite_nlp_processor.py"
         self.assertTrue(os.path.exists(nlp_file), "NLP processor file not found")
 
-        with open(nlp_file, 'r') as f:
+        with open(nlp_file) as f:
             nlp_code = f.read()
 
         # Check for NLP capabilities
@@ -141,7 +134,7 @@ class EliteEnhancementTestSuite(unittest.TestCase):
         maintenance_file = "src/maintenance/elite_predictive_maintenance.py"
         self.assertTrue(os.path.exists(maintenance_file), "Predictive maintenance file not found")
 
-        with open(maintenance_file, 'r') as f:
+        with open(maintenance_file) as f:
             maintenance_code = f.read()
 
         # Check for maintenance capabilities
@@ -159,7 +152,7 @@ class EliteEnhancementTestSuite(unittest.TestCase):
         learning_file = "src/learning/elite_autonomous_learner.py"
         self.assertTrue(os.path.exists(learning_file), "Autonomous learner file not found")
 
-        with open(learning_file, 'r') as f:
+        with open(learning_file) as f:
             learning_code = f.read()
 
         # Check for learning capabilities
@@ -178,7 +171,7 @@ class EliteEnhancementTestSuite(unittest.TestCase):
         vba_file = "enhanced_excel_dashboard_macro.bas"
         self.assertTrue(os.path.exists(vba_file), "VBA macro file not found")
 
-        with open(vba_file, 'r') as f:
+        with open(vba_file) as f:
             vba_code = f.read()
 
         # Check for key VBA functions

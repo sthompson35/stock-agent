@@ -6,23 +6,20 @@ Comprehensive trading analytics and reporting system
 
 import os
 import sys
-import pandas as pd
-import numpy as np
 from datetime import datetime, timedelta
+from pathlib import Path
+
+import pandas as pd
 import yfinance as yf
 from dotenv import load_dotenv
-from pathlib import Path
-import csv
 
 # Add src to path
 sys.path.insert(0, str(Path(__file__).parent / 'src'))
 
-from alpaca.trading.client import TradingClient
 from alpaca.data.historical import StockHistoricalDataClient
-from alpaca.data.requests import StockBarsRequest, StockQuotesRequest
-from alpaca.data.timeframe import TimeFrame
-from alpaca.trading.requests import GetOrdersRequest, GetAssetsRequest
-from alpaca.trading.enums import OrderSide, QueryOrderStatus, AssetClass
+from alpaca.trading.client import TradingClient
+from alpaca.trading.enums import QueryOrderStatus
+from alpaca.trading.requests import GetOrdersRequest
 
 load_dotenv()
 
@@ -515,36 +512,36 @@ class MasterTradingDashboardCSV:
 
         # Collect all data
         print("📈 Gathering account data...")
-        account_df = self.get_account_summary()
+        self.get_account_summary()
 
         print("📊 Gathering positions data...")
         positions_df = self.get_positions_detailed()
 
         print("📋 Gathering orders history...")
-        orders_df = self.get_orders_history()
+        self.get_orders_history()
 
         print("💹 Gathering market data...")
-        market_df = self.get_market_data(watchlist_symbols)
+        self.get_market_data(watchlist_symbols)
 
         print("📈 Calculating technical indicators...")
-        indicators_df = self.get_technical_indicators(watchlist_symbols)
+        self.get_technical_indicators(watchlist_symbols)
 
         print("📰 Gathering news and sentiment...")
-        news_df = self.get_news_sentiment(watchlist_symbols[:5])
+        self.get_news_sentiment(watchlist_symbols[:5])
 
         print("📊 Gathering options data...")
-        options_df = self.get_options_data(watchlist_symbols[:3])
+        self.get_options_data(watchlist_symbols[:3])
 
         print("₿ Gathering crypto data...")
-        crypto_df = self.get_crypto_data(crypto_symbols)
+        self.get_crypto_data(crypto_symbols)
 
         print("📊 Calculating portfolio analytics...")
-        analytics_df = self.calculate_portfolio_analytics(positions_df)
+        self.calculate_portfolio_analytics(positions_df)
 
         # Create Excel import template
         self.create_excel_import_template()
 
-        print(f"\n✅ DASHBOARD CREATION COMPLETE")
+        print("\n✅ DASHBOARD CREATION COMPLETE")
         print(f"📁 Output Directory: {self.output_dir}")
         print("📊 CSV Files Created:")
         print("  • account_summary.csv - Account details")
@@ -565,7 +562,7 @@ def main():
     dashboard = MasterTradingDashboardCSV()
     output_dir = dashboard.create_dashboard_csv()
 
-    print(f"\n🎯 DASHBOARD CREATION COMPLETE")
+    print("\n🎯 DASHBOARD CREATION COMPLETE")
     print(f"📁 Files saved to: {output_dir}")
     print("📊 Import CSV files into Excel for full analytics and reporting")
     print("\n💡 Features:")
@@ -576,7 +573,7 @@ def main():
     print("• Comprehensive risk analytics")
     print("• Performance reporting")
 
-    print(f"\n🔄 To update dashboard: python master_trading_dashboard_csv.py")
+    print("\n🔄 To update dashboard: python master_trading_dashboard_csv.py")
 
 if __name__ == "__main__":
     main()

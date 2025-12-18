@@ -2,15 +2,15 @@
 # Elite Predictive Maintenance System
 # AI-powered system health monitoring and maintenance prediction
 
-import pandas as pd
+from datetime import datetime
+from typing import Any, Dict, List
+
 import numpy as np
-from sklearn.ensemble import RandomForestClassifier, IsolationForest
-from sklearn.preprocessing import StandardScaler
-import tensorflow as tf
-from typing import Dict, List, Any, Tuple
-import time
+import pandas as pd
 import psutil
-from datetime import datetime, timedelta
+from sklearn.ensemble import IsolationForest, RandomForestClassifier
+from sklearn.preprocessing import StandardScaler
+
 
 class ElitePredictiveMaintenance:
     def __init__(self):

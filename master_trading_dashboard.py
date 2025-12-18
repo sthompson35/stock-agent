@@ -6,24 +6,20 @@ Comprehensive trading analytics and reporting system
 
 import os
 import sys
-import pandas as pd
-import numpy as np
 from datetime import datetime, timedelta
+from pathlib import Path
+
+import pandas as pd
 import yfinance as yf
 from dotenv import load_dotenv
-from pathlib import Path
-import requests
-import json
 
 # Add src to path
 sys.path.insert(0, str(Path(__file__).parent / 'src'))
 
-from alpaca.trading.client import TradingClient
 from alpaca.data.historical import StockHistoricalDataClient
-from alpaca.data.requests import StockBarsRequest, StockQuotesRequest
-from alpaca.data.timeframe import TimeFrame
-from alpaca.trading.requests import GetOrdersRequest, GetAssetsRequest
-from alpaca.trading.enums import OrderSide, QueryOrderStatus, AssetClass
+from alpaca.trading.client import TradingClient
+from alpaca.trading.enums import QueryOrderStatus
+from alpaca.trading.requests import GetOrdersRequest
 
 load_dotenv()
 
@@ -525,7 +521,7 @@ def main():
     dashboard = MasterTradingDashboard()
     excel_file = dashboard.create_excel_dashboard()
 
-    print(f"\n🎯 DASHBOARD CREATION COMPLETE")
+    print("\n🎯 DASHBOARD CREATION COMPLETE")
     print(f"📁 File: {excel_file}")
     print("📊 Open in Excel for full analytics and reporting")
     print("\n💡 Features:")
@@ -536,7 +532,7 @@ def main():
     print("• Comprehensive risk analytics")
     print("• Performance reporting")
 
-    print(f"\n🔄 To update dashboard: python master_trading_dashboard.py --update")
+    print("\n🔄 To update dashboard: python master_trading_dashboard.py --update")
 
 if __name__ == "__main__":
     main()

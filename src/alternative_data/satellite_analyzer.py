@@ -2,16 +2,13 @@
 # Elite Satellite Imagery Analyzer
 # Real-time supply chain intelligence from space
 
-import requests
-import pandas as pd
+from datetime import datetime
+from typing import Any, Dict, List
+
 import numpy as np
-from datetime import datetime, timedelta
-from typing import Dict, List, Any
 
 # Try to import computer vision libraries, fallback if not available
 try:
-    import cv2
-    import tensorflow as tf
     CV_AVAILABLE = True
 except ImportError:
     CV_AVAILABLE = False

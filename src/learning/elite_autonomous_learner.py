@@ -2,17 +2,13 @@
 # Elite Autonomous Learning System
 # Self-improving AI for continuous performance enhancement
 
-import torch
-import torch.nn as nn
-import torch.optim as optim
-from torch.utils.data import Dataset, DataLoader
-import pandas as pd
-import numpy as np
-from typing import Dict, List, Any, Tuple
 import asyncio
-import threading
-import time
-from datetime import datetime, timedelta
+from datetime import datetime
+from typing import Any, Dict, List
+
+import numpy as np
+import pandas as pd
+
 
 class EliteAutonomousLearner:
     def __init__(self):
@@ -188,7 +184,7 @@ class EliteAutonomousLearner:
 
     def _update_learning_models(self, improvements: List[Dict[str, Any]]):
         """Update learning models with new insights"""
-        for improvement in improvements:
+        for _improvement in improvements:
             # Update model weights based on successful improvements
             pass
 

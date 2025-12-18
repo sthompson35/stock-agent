@@ -15,25 +15,22 @@ Author: Elite Trading System
 Date: December 17, 2025
 """
 
-import sys
-import os
-import time
-import json
 import asyncio
-import threading
-from datetime import datetime, timedelta
-from typing import Dict, List, Any, Tuple
+import os
+import sys
+import time
+from datetime import datetime
+from typing import Any, Dict
+
 import pandas as pd
-import numpy as np
-from concurrent.futures import ThreadPoolExecutor
 import psutil
-import requests
 
 # Add src to path for imports
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'src'))
 
 try:
-    from alpaca_trade_api import REST, TimeFrame
+    from alpaca_trade_api import REST
+
     from config.api_keys import ALPACA_API_KEY, ALPACA_SECRET_KEY
     api = REST(ALPACA_API_KEY, ALPACA_SECRET_KEY, base_url='https://paper-api.alpaca.markets')
 except ImportError:
@@ -303,7 +300,7 @@ class EliteSystemAuditor:
 
         start_time = time.time()
         try:
-            account = api.get_account()
+            api.get_account()
             latency = (time.time() - start_time) * 1000
             return {
                 "status": "SUCCESS",
