@@ -1,0 +1,58 @@
+# Core data science and numerical computing
+pandas>=1.5.0
+numpy>=1.21.0
+scipy>=1.7.0
+
+# Financial data and APIs
+yfinance>=0.1.87
+alpha-vantage>=0.0.1
+alpaca-py>=0.7.0
+pytz>=2023.3
+
+# Technical analysis
+ta>=0.10.2
+TA-Lib>=0.4.25
+
+# Machine learning and AI
+scikit-learn>=1.1.0
+tensorflow>=2.10.0
+torch>=1.12.0
+transformers>=4.21.0
+
+# Database and ORM
+sqlalchemy>=1.4.0
+
+# Web framework and API
+fastapi>=0.85.0
+uvicorn>=0.18.0
+pydantic>=1.10.0
+python-multipart>=0.0.5
+
+# Data visualization
+matplotlib>=3.5.0
+seaborn>=0.11.0
+plotly>=5.0.0
+
+# Natural language processing
+nltk>=3.7
+textblob>=0.17.1
+
+# HTTP and networking
+requests>=2.28.0
+aiofiles>=0.8.0
+feedparser>=6.0.10
+
+# Configuration and utilities
+python-dotenv>=0.19.0
+schedule>=1.1.0
+colorama>=0.4.6
+
+# Development and testing
+pytest>=7.0.0
+pytest-cov>=3.0.0
+pytest-mock>=3.10.0
+
+# Jupyter and notebooks
+jupyter>=1.0.0
+notebook>=6.4.0
+ipykernel>=6.15.0

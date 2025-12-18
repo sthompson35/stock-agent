@@ -1,0 +1,133 @@
+╔════════════════════════════════════════════════════════════════════════════════╗
+║                   🚀 QUICK REFERENCE CARD - MARKET OPEN READY 🚀                ║
+╚════════════════════════════════════════════════════════════════════════════════╝
+
+┌─ BEFORE MARKET OPEN (8:30 AM - 9:30 AM) ────────────────────────────────────────┐
+│                                                                                  │
+│  30-Second Check:                                                                │
+│  ► python ready_check.py                                                         │
+│                                                                                  │
+│  Full Morning Briefing:                                                          │
+│  ► python morning_briefing.py                                                    │
+│                                                                                  │
+│  Final Levels Check (9:25 AM):                                                   │
+│  ► python levels_dashboard.py                                                    │
+│                                                                                  │
+└──────────────────────────────────────────────────────────────────────────────────┘
+
+┌─ AT MARKET OPEN (9:30 AM) ──────────────────────────────────────────────────────┐
+│                                                                                  │
+│  Deploy All Bots (Balanced Mode):                                                │
+│  ► python deploy_unified.py --continuous --mode balanced                         │
+│                                                                                  │
+│  OR Dynasty Mode (Max 20% positions):                                            │
+│  ► python deploy_unified.py --continuous --mode dynasty                          │
+│                                                                                  │
+└──────────────────────────────────────────────────────────────────────────────────┘
+
+┌─ DURING MARKET HOURS (9:30 AM - 4:00 PM) ───────────────────────────────────────┐
+│                                                                                  │
+│  Monitor Positions:                                                              │
+│  ► python live_dashboard.py                                                      │
+│                                                                                  │
+│  Check Key Levels (every 30-60 min):                                             │
+│  ► python levels_dashboard.py                                                    │
+│                                                                                  │
+│  Generate Chart for Symbol:                                                      │
+│  ► python key_levels_chart.py AAPL                                               │
+│                                                                                  │
+└──────────────────────────────────────────────────────────────────────────────────┘
+
+┌─ AFTER HOURS / 24-7 CRYPTO ─────────────────────────────────────────────────────┐
+│                                                                                  │
+│  Check Crypto Opportunities:                                                     │
+│  ► python morning_briefing.py                                                    │
+│                                                                                  │
+│  Run Crypto Bot:                                                                 │
+│  ► python alpaca_bot_squad/bots/crypto_trader.py                                 │
+│                                                                                  │
+│  Generate Crypto Charts:                                                         │
+│  ► python key_levels_chart.py BTC-USD                                            │
+│                                                                                  │
+└──────────────────────────────────────────────────────────────────────────────────┘
+
+┌─ CURRENT STATUS ────────────────────────────────────────────────────────────────┐
+│                                                                                  │
+│  Market Opens:      Tuesday 9:30 AM ET (in ~8.5 hours)                           │
+│  Account Status:    ✅ ACTIVE                                                    │
+│  Portfolio Value:   $100,000.00                                                  │
+│  Buying Power:      $82,398.43                                                   │
+│  Pending Orders:    65 orders across 44 symbols (~$115,959)                      │
+│  Bots Ready:        ✅ All 7 operational                                         │
+│  Crypto Trading:    🟢 ACTIVE 24/7                                               │
+│                                                                                  │
+└──────────────────────────────────────────────────────────────────────────────────┘
+
+┌─ OPPORTUNITIES (FROM LAST SCAN) ────────────────────────────────────────────────┐
+│                                                                                  │
+│  🟢 OVERSOLD (12):                                                               │
+│     BTC-USD, DOGE-USD, LTC-USD, T, TMF, TLT                                      │
+│                                                                                  │
+│  🔴 OVERBOUGHT (18):                                                             │
+│     TSLA, JNJ, PEP, PFE, BAC, WFC, GS, TGT                                       │
+│                                                                                  │
+│  🛡️ AT SUPPORT (7):                                                              │
+│     CVX, T, TLT, TMF, DOGE-USD                                                   │
+│                                                                                  │
+└──────────────────────────────────────────────────────────────────────────────────┘
+
+┌─ QUICK COMMANDS ────────────────────────────────────────────────────────────────┐
+│                                                                                  │
+│  Command                              Purpose                                    │
+│  ────────────────────────────────     ─────────────────────────────────────     │
+│  python ready_check.py                30-second readiness check                  │
+│  python morning_briefing.py           Full pre-market analysis                   │
+│  python deploy_unified.py             Start all bots at open                     │
+│  python levels_dashboard.py           Real-time key levels                       │
+│  python live_dashboard.py             Monitor positions & P/L                    │
+│  python key_levels_chart.py SYMBOL    Generate technical chart                   │
+│  python verify_24_7.py                System health check                        │
+│                                                                                  │
+└──────────────────────────────────────────────────────────────────────────────────┘
+
+┌─ AUTOMATION SETUP (ONE TIME) ───────────────────────────────────────────────────┐
+│                                                                                  │
+│  Run PowerShell as Administrator:                                                │
+│  ► powershell -ExecutionPolicy Bypass -File schedule_morning_prep.ps1           │
+│                                                                                  │
+│  This will automatically run morning prep at 8:30 AM Monday-Friday               │
+│                                                                                  │
+└──────────────────────────────────────────────────────────────────────────────────┘
+
+┌─ FILES & LOCATIONS ─────────────────────────────────────────────────────────────┐
+│                                                                                  │
+│  Charts:        data/charts/*.png (300 DPI technical analysis charts)            │
+│  Logs:          logs/ (bot activity and trade logs)                              │
+│  Data:          data/ (market data cache and processed files)                    │
+│  Bots:          alpaca_bot_squad/bots/ (7 trading bots)                          │
+│                                                                                  │
+└──────────────────────────────────────────────────────────────────────────────────┘
+
+┌─ KEY INDICATORS ────────────────────────────────────────────────────────────────┐
+│                                                                                  │
+│  BB Position:   <20% = Oversold  |  20-80% = Neutral  |  >80% = Overbought      │
+│  RSI:           <30 = Oversold   |  30-70 = Neutral   |  >70 = Overbought       │
+│                                                                                  │
+│  🟢 Oversold    = Buy opportunity                                                │
+│  🔴 Overbought  = Sell/avoid                                                     │
+│  🛡️ At Support  = Bounce potential                                               │
+│  🚧 At Resistance = Reversal potential                                           │
+│  🔥 Volume Spike  = Strong move                                                  │
+│                                                                                  │
+└──────────────────────────────────────────────────────────────────────────────────┘
+
+╔════════════════════════════════════════════════════════════════════════════════╗
+║                                                                                ║
+║                    ✅ READY FOR MARKET OPEN AT ALL TIMES ✅                     ║
+║                                                                                ║
+║   Next Open: Tuesday 9:30 AM ET  |  Crypto: 24/7  |  All Systems: ✅ Ready     ║
+║                                                                                ║
+╚════════════════════════════════════════════════════════════════════════════════╝
+
+Save this file or print for quick reference!
+Run: python ready_check.py anytime to verify readiness in 30 seconds

@@ -1,0 +1,37 @@
+# MASTER TRADING DASHBOARD - Excel Import Template
+# Generated: 2025-12-17 18:27:28
+#
+# INSTRUCTIONS FOR EXCEL IMPORT:
+# 1. Open Excel and create a new workbook
+# 2. Go to Data -> Get Data -> From File -> From Text/CSV
+# 3. Select each CSV file from the trading_dashboard_csv folder
+# 4. Click "Load" to import each sheet
+# 5. Rename sheets appropriately (Account Summary, Positions, etc.)
+# 6. Create pivot tables and charts for analysis
+#
+# RECOMMENDED EXCEL SETUP:
+# - Sheet 1: Dashboard (summary metrics with charts)
+# - Sheet 2: Positions (P&L analysis with conditional formatting)
+# - Sheet 3: Market Data (technical analysis)
+# - Sheet 4: Orders History (trading performance)
+# - Sheet 5: News (sentiment analysis)
+# - Sheet 6: Options (derivatives analysis)
+# - Sheet 7: Crypto (alternative assets)
+# - Sheet 8: Analytics (performance metrics)
+#
+# USEFUL EXCEL FORMULAS:
+# - P&L %: =(Current_Value - Cost_Basis) / Cost_Basis
+# - Win Rate: =COUNTIF(PnL_Column, ">0") / COUNT(PnL_Column)
+# - Sharpe Ratio: =AVERAGE(Returns) / STDEV(Returns)
+# - Max Drawdown: =MIN(Cumulative_Returns) - MAX(Cumulative_Returns)
+#
+# CONDITIONAL FORMATTING:
+# - Green for positive P&L
+# - Red for negative P&L
+# - Yellow for neutral/high volatility
+#
+# PIVOT TABLES RECOMMENDED:
+# - P&L by sector/industry
+# - Performance by holding period
+# - Win/loss analysis by strategy
+# - Risk metrics by position size

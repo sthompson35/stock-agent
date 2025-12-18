@@ -1,0 +1,49 @@
+{
+  "stop_loss": {
+    "enabled": true,
+    "percentage": 3.0,
+    "description": "Sell position if it drops 3% from entry"
+  },
+  "take_profit": {
+    "enabled": true,
+    "percentage": 6.0,
+    "description": "Sell position if it gains 6% from entry"
+  },
+  "trailing_stop": {
+    "enabled": false,
+    "percentage": 2.0,
+    "description": "Trailing stop loss"
+  },
+  "price_alerts": {
+    "enabled": true,
+    "alerts": [],
+    "description": "Alert when stock reaches target price"
+  },
+  "time_based": {
+    "enabled": true,
+    "start_time": "09:35:00",
+    "stop_time": "15:55:00",
+    "description": "Only trade during specified hours"
+  },
+  "volatility_stop": {
+    "enabled": false,
+    "threshold": 5.0,
+    "description": "Stop trading if volatility exceeds threshold"
+  },
+  "max_daily_loss": {
+    "enabled": true,
+    "amount": 1000.0,
+    "description": "Stop all trading if daily loss exceeds amount"
+  },
+  "max_daily_gain": {
+    "enabled": true,
+    "amount": 2000.0,
+    "description": "Stop trading and lock in profits at target"
+  },
+  "take_profit_pct": 15.0,
+  "take_profit_enabled": true,
+  "stop_loss_pct": 5.0,
+  "stop_loss_enabled": true,
+  "trailing_stop_pct": 8.0,
+  "trailing_stop_enabled": true
+}

@@ -1,0 +1,8 @@
+# Options Chain Data
+# Generated: 2025-12-17 18:27:26
+# Records: 3
+
+Symbol,Expiration,Current Price,Call_Strike,Call_Last,Call_Volume,Call_OI,Put_Strike,Put_Last,Put_Volume,Put_OI
+AAPL,2025-12-19,271.84,280.0,0.11,32854.0,47122,270.0,1.23,20670.0,16849.0
+MSFT,2025-12-19,476.12,485.0,0.9,8936.0,16338,510.0,31.6,29151.0,1639.0
+GOOGL,2025-12-19,296.72,305.0,0.55,31287.0,6322,300.0,4.76,11592.0,15056.0

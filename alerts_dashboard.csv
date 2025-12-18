@@ -1,0 +1,2 @@
+system_alerts,performance_alerts,market_alerts,maintenance_alerts,security_alerts,communication_alerts
+NONE,MONITORED,ACTIVE,PREDICTIVE,QUANTUM_SAFE,FUSED
